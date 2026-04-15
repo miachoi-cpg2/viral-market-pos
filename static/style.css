@@ -1,0 +1,624 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    min-height: 100vh;
+}
+
+header {
+    background: #1d1d1f;
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+nav {
+    display: flex;
+    gap: 4px;
+}
+
+.tab {
+    background: transparent;
+    color: #a1a1a6;
+    border: none;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.15s;
+}
+
+.tab:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+}
+
+.tab.active {
+    color: #fff;
+    background: rgba(255,255,255,0.15);
+}
+
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* 스캔 영역 */
+.scan-area {
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.scan-input-wrap label {
+    display: block;
+    font-size: 13px;
+    color: #86868b;
+    margin-bottom: 8px;
+}
+
+#barcode-input {
+    width: 100%;
+    font-size: 24px;
+    padding: 16px;
+    border: 2px solid #d2d2d7;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+#barcode-input:focus {
+    border-color: #0071e3;
+}
+
+.product-info {
+    margin-top: 24px;
+    padding: 24px;
+    background: #f5f5f7;
+    border-radius: 10px;
+}
+
+.product-brand {
+    font-size: 13px;
+    color: #86868b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.product-name {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.product-price {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0071e3;
+    margin-bottom: 4px;
+}
+
+.product-barcode {
+    font-size: 12px;
+    color: #a1a1a6;
+    font-family: monospace;
+    margin-bottom: 20px;
+}
+
+.scan-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.not-found {
+    margin-top: 24px;
+    padding: 20px;
+    background: #fff3f3;
+    border-radius: 10px;
+    color: #e30000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 버튼 */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-sell {
+    background: #0071e3;
+    color: #fff;
+}
+
+.btn-sell:hover {
+    background: #0077ed;
+}
+
+.btn-cancel {
+    background: #e8e8ed;
+    color: #1d1d1f;
+}
+
+.btn-cancel:hover {
+    background: #d2d2d7;
+}
+
+.btn-danger {
+    background: transparent;
+    color: #e30000;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.btn-danger:hover {
+    background: #fff3f3;
+}
+
+.btn-export {
+    background: #1d1d1f;
+    color: #fff;
+    margin-right: 12px;
+    margin-bottom: 12px;
+}
+
+.btn-export:hover {
+    background: #424245;
+}
+
+/* 장바구니 */
+.cart-area {
+    margin-top: 24px;
+}
+
+#cart-table {
+    background: #f5f5f7;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.cart-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+}
+
+.cart-count {
+    font-size: 16px;
+    color: #86868b;
+}
+
+.cart-total {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0071e3;
+}
+
+.cart-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* 환불/교환 */
+.refund-area {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.refund-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.refund-header h3 {
+    font-size: 16px;
+}
+
+.refund-toggle-icon {
+    font-size: 14px;
+    color: #86868b;
+}
+
+.refund-body {
+    margin-top: 16px;
+}
+
+.refund-body label {
+    display: block;
+    font-size: 13px;
+    color: #86868b;
+    margin-bottom: 6px;
+}
+
+.refund-body input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d2d2d7;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+.refund-body input[type="text"]:focus {
+    border-color: #0071e3;
+}
+
+.refund-product {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #f5f5f7;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.refund-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+}
+
+/* 최근 판매 */
+.recent-sales {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.recent-sales h2 {
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+/* 테이블 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+th {
+    color: #86868b;
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border-bottom: 1px solid #e8e8ed;
+}
+
+td {
+    border-bottom: 1px solid #f0f0f5;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.canceled td {
+    color: #a1a1a6;
+    text-decoration: line-through;
+}
+
+/* 대시보드 */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.dashboard-header h2 {
+    font-size: 20px;
+}
+
+#dashboard-date {
+    padding: 8px 12px;
+    border: 1px solid #d2d2d7;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.card-label {
+    font-size: 12px;
+    color: #86868b;
+    margin-bottom: 8px;
+}
+
+.card-value {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.dashboard-section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.dashboard-section h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+/* 제품 목록 */
+.products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.csv-upload-area {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.csv-upload-area h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.upload-desc {
+    font-size: 13px;
+    color: #86868b;
+    margin-bottom: 12px;
+}
+
+.upload-desc code {
+    background: #f0f0f5;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.upload-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.upload-result {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.upload-result.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.upload-result.error {
+    background: #ffebee;
+    color: #c62828;
+}
+
+#products-table {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* 내보내기 */
+#export h2 {
+    margin-bottom: 20px;
+}
+
+.export-buttons {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* 재고 - 스캔 화면 잔여재고 표시 */
+.product-stock {
+    font-size: 14px;
+    margin-bottom: 16px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.product-stock.stock-ok {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.product-stock.stock-low {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.product-stock.stock-out {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.product-stock.stock-none {
+    background: #f5f5f7;
+    color: #86868b;
+}
+
+/* 재고 - 입고 폼 */
+.inventory-input-area {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.inventory-input-area h3 {
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.form-group {
+    flex: 1;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    color: #86868b;
+    margin-bottom: 6px;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d2d2d7;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #0071e3;
+}
+
+.inv-preview {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #f5f5f7;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.inventory-filter {
+    margin-bottom: 16px;
+}
+
+.inventory-filter label {
+    font-size: 12px;
+    color: #86868b;
+    margin-right: 8px;
+}
+
+.inventory-filter select {
+    padding: 8px 12px;
+    border: 1px solid #d2d2d7;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#inventory h2 {
+    margin-bottom: 16px;
+}
+
+.stock-zero {
+    color: #a1a1a6;
+}
+
+.stock-negative {
+    color: #c62828;
+    font-weight: 600;
+}
+
+/* 알림 */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #1d1d1f;
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

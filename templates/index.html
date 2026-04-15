@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viral Market POS</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Viral Market</h1>
+        <nav>
+            <button class="tab active" data-tab="scan">스캔</button>
+            <button class="tab" data-tab="dashboard">대시보드</button>
+            <button class="tab" data-tab="inventory">재고</button>
+            <button class="tab" data-tab="products">제품 목록</button>
+            <button class="tab" data-tab="export">내보내기</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 스캔 탭 -->
+        <section id="scan" class="tab-content active">
+            <div class="scan-area">
+                <div class="scan-input-wrap">
+                    <label for="barcode-input">바코드 / 제품코드 입력</label>
+                    <input type="text" id="barcode-input" placeholder="바코드 스캔 또는 제품코드 입력 (예: VM-001)..." autofocus>
+                </div>
+
+                <div id="not-found" class="not-found hidden">
+                    <p>등록되지 않은 제품코드입니다: <span id="unknown-barcode"></span></p>
+                    <button id="btn-dismiss" class="btn btn-cancel">닫기</button>
+                </div>
+
+                <div id="cart-area" class="cart-area hidden">
+                    <table id="cart-table">
+                        <thead>
+                            <tr><th>#</th><th>브랜드</th><th>제품명</th><th>단가</th><th></th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <div class="cart-summary">
+                        <span class="cart-count" id="cart-count">총 0개</span>
+                        <span class="cart-total" id="cart-total">합계 0원</span>
+                    </div>
+                    <div class="cart-actions">
+                        <button id="btn-checkout" class="btn btn-sell">결제 완료</button>
+                        <button id="btn-clear-cart" class="btn btn-cancel">전체 취소</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="refund-area">
+                <div class="refund-header" id="refund-toggle">
+                    <h3>환불 / 교환 처리</h3>
+                    <span class="refund-toggle-icon">&#9662;</span>
+                </div>
+                <div id="refund-body" class="refund-body hidden">
+                    <div class="refund-step" id="refund-step1">
+                        <label for="refund-input">반품 제품 스캔</label>
+                        <input type="text" id="refund-input" placeholder="환불/교환할 제품 바코드 스캔...">
+                        <div id="refund-product" class="refund-product hidden"></div>
+                        <div id="refund-actions" class="refund-actions hidden">
+                            <button id="btn-refund" class="btn btn-sell">환불 처리</button>
+                            <button id="btn-exchange" class="btn btn-cancel">교환 처리</button>
+                            <button id="btn-refund-cancel" class="btn btn-danger">취소</button>
+                        </div>
+                    </div>
+                    <div class="refund-step hidden" id="refund-step2">
+                        <label for="exchange-input">교환할 새 제품 스캔</label>
+                        <input type="text" id="exchange-input" placeholder="새 제품 바코드 스캔...">
+                        <div id="exchange-product" class="refund-product hidden"></div>
+                        <div id="exchange-actions" class="refund-actions hidden">
+                            <button id="btn-exchange-confirm" class="btn btn-sell">교환 확정</button>
+                            <button id="btn-exchange-cancel" class="btn btn-danger">취소</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-sales">
+                <h2>최근 판매 내역</h2>
+                <table id="recent-table">
+                    <thead>
+                        <tr>
+                            <th>시각</th>
+                            <th>브랜드</th>
+                            <th>제품명</th>
+                            <th>가격</th>
+                            <th>상태</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 대시보드 탭 -->
+        <section id="dashboard" class="tab-content">
+            <div class="dashboard-header">
+                <h2>대시보드</h2>
+                <input type="date" id="dashboard-date" value="">
+            </div>
+
+            <div class="summary-cards">
+                <div class="card">
+                    <div class="card-label">오늘 매출</div>
+                    <div class="card-value" id="today-revenue">0원</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">오늘 판매 수량</div>
+                    <div class="card-value" id="today-count">0건</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">누적 매출</div>
+                    <div class="card-value" id="total-revenue">0원</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">누적 판매 수량</div>
+                    <div class="card-value" id="total-count">0건</div>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h3>브랜드별 매출</h3>
+                <table id="brand-table">
+                    <thead>
+                        <tr><th>브랜드</th><th>판매 수량</th><th>매출액</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="dashboard-section">
+                <h3>SKU별 판매</h3>
+                <table id="sku-table">
+                    <thead>
+                        <tr><th>ml코드</th><th>브랜드</th><th>제품명</th><th>단가</th><th>수량</th><th>매출</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="dashboard-section">
+                <h3>일자별 추이</h3>
+                <table id="daily-table">
+                    <thead>
+                        <tr><th>일자</th><th>판매 수량</th><th>매출액</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 재고 탭 -->
+        <section id="inventory" class="tab-content">
+            <h2>재고 관리</h2>
+
+            <!-- 입고 등록 -->
+            <div class="inventory-input-area">
+                <h3>입고 등록</h3>
+                <div class="inventory-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="inv-barcode">ml코드</label>
+                            <input type="text" id="inv-barcode" placeholder="ml코드 입력 (예: VM-001)">
+                        </div>
+                        <div class="form-group">
+                            <label for="inv-quantity">수량</label>
+                            <input type="number" id="inv-quantity" min="1" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="inv-memo">메모</label>
+                            <input type="text" id="inv-memo" placeholder="예: 창고 1차 입고">
+                        </div>
+                        <button id="btn-add-inventory" class="btn btn-sell">입고</button>
+                    </div>
+                    <div id="inv-product-preview" class="inv-preview hidden"></div>
+                </div>
+            </div>
+
+            <!-- CSV 일괄 입고 -->
+            <div class="inventory-input-area">
+                <h3>CSV 일괄 입고</h3>
+                <p class="upload-desc">CSV 파일 컬럼: <code>ml코드, 수량</code>. 기존 재고에 수량이 추가됩니다.</p>
+                <div class="upload-row">
+                    <input type="file" id="inv-csv-file" accept=".csv">
+                    <button id="btn-upload-inv-csv" class="btn btn-sell" style="font-size:13px;padding:8px 16px;">일괄 입고</button>
+                </div>
+                <div id="inv-upload-result" class="upload-result hidden"></div>
+            </div>
+
+            <!-- 브랜드 필터 -->
+            <div class="inventory-filter">
+                <label for="inv-brand-filter">브랜드 필터</label>
+                <select id="inv-brand-filter">
+                    <option value="">전체</option>
+                </select>
+            </div>
+
+            <!-- SKU별 재고 현황 -->
+            <div class="dashboard-section">
+                <h3>SKU별 재고 현황</h3>
+                <table id="inv-sku-table">
+                    <thead>
+                        <tr><th>ml코드</th><th>브랜드</th><th>제품명</th><th>단가</th><th>입고</th><th>판매</th><th>잔여</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- 입고 이력 -->
+            <div class="dashboard-section">
+                <h3>입고 이력</h3>
+                <table id="inv-log-table">
+                    <thead>
+                        <tr><th>시각</th><th>브랜드</th><th>제품명</th><th>수량</th><th>메모</th><th></th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 제품 목록 탭 -->
+        <section id="products" class="tab-content">
+            <div class="products-header">
+                <h2>등록 제품 목록 (<span id="product-count">0</span>개)</h2>
+                <div class="products-actions">
+                    <a href="/api/export/products" class="btn btn-export" style="font-size:13px;padding:8px 16px;">현재 목록 CSV 다운로드</a>
+                </div>
+            </div>
+
+            <div class="csv-upload-area">
+                <h3>CSV로 제품 등록/수정</h3>
+                <p class="upload-desc">CSV 파일 컬럼: <code>제품코드, 브랜드, 제품명, 가격, 바코드(리더기)</code> — 바코드(리더기)는 선택사항, 나중에 추가 가능</p>
+                <div class="upload-row">
+                    <input type="file" id="csv-file" accept=".csv">
+                    <button id="btn-upload-csv" class="btn btn-sell" style="font-size:13px;padding:8px 16px;">업로드</button>
+                    <button id="btn-reset-products" class="btn btn-danger" style="padding:8px 16px;">전체 초기화</button>
+                </div>
+                <div id="upload-result" class="upload-result hidden"></div>
+            </div>
+
+            <table id="products-table">
+                <thead>
+                    <tr><th>ml코드</th><th>바코드(리더기)</th><th>브랜드</th><th>제품명</th><th>가격</th><th></th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <!-- 내보내기 탭 -->
+        <section id="export" class="tab-content">
+            <h2>CSV 다운로드</h2>
+            <div class="export-buttons">
+                <a href="/api/export/sales" class="btn btn-export">전체 판매 기록</a>
+                <a href="/api/export/brands" class="btn btn-export">브랜드별 요약</a>
+                <a href="/api/export/skus" class="btn btn-export">SKU별 요약</a>
+                <a href="/api/export/inventory" class="btn btn-export">재고 현황</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
